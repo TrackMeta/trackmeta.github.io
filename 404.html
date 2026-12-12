@@ -14,14 +14,14 @@
 <div class="c" id="c">
   <h1>Nodo se mudó</h1>
   <p>Te estamos llevando a la nueva dirección…</p>
-  <a class="b" id="ir" href="https://app.nodosystems4.workers.dev/panel/">Abrir Nodo</a>
+  <a class="b" id="ir" href="https://app.nodoventas.workers.dev/panel/">Abrir Nodo</a>
 </div>
 <script>
 // (11-dic-2026) Nodo pasó de GitHub Pages a Cloudflare. Cualquier link viejo (trackmeta.github.io/Nodo/…) va a la misma
 // página en la dirección nueva, con su ?invite=… y #… La app vieja del celular (WebView) no puede ir sola a otra
 // dirección: se le pide instalar la app nueva.
 (function () {
-  var NUEVA = "https://app.nodosystems4.workers.dev";
+  var NUEVA = "https://app.nodoventas.workers.dev";
   var APK = "https://ahoxdyffbwjlshmdezwi.supabase.co/storage/v1/object/public/descargas/Nodo.apk";
   var p = location.pathname;
   if (p === "/Nodo" || p.indexOf("/Nodo/") === 0) p = p.slice(5) || "/";
