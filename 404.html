@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nodo se mudó</title>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0B0F17;color:#E8EDF6;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
+  .c{max-width:420px} h1{font-size:22px;margin:0 0 8px} p{color:#9AA7BD;margin:0 0 20px}
+  a.b{display:inline-block;background:#0B63E5;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="c" id="c">
+  <h1>Nodo se mudó</h1>
+  <p>Te estamos llevando a la nueva dirección…</p>
+  <a class="b" id="ir" href="https://app.nodosystems4.workers.dev/panel/">Abrir Nodo</a>
+</div>
+<script>
+// (11-dic-2026) Nodo pasó de GitHub Pages a Cloudflare. Cualquier link viejo (trackmeta.github.io/Nodo/…) va a la misma
+// página en la dirección nueva, con su ?invite=… y #… La app vieja del celular (WebView) no puede ir sola a otra
+// dirección: se le pide instalar la app nueva.
+(function () {
+  var NUEVA = "https://app.nodosystems4.workers.dev";
+  var APK = "https://ahoxdyffbwjlshmdezwi.supabase.co/storage/v1/object/public/descargas/Nodo.apk";
+  var p = location.pathname;
+  if (p === "/Nodo" || p.indexOf("/Nodo/") === 0) p = p.slice(5) || "/";
+  var destino = NUEVA + p + location.search + location.hash;
+  document.getElementById("ir").href = destino;
+  var appVieja = /^\/panel\/app(\/|$)/.test(p) && /; wv\)/.test(navigator.userAgent);
+  if (appVieja) {
+    document.getElementById("c").innerHTML = '<h1>Actualiza la app de Nodo</h1><p>Nodo se mudó a una dirección nueva. Baja la app nueva e instálala encima de esta (luego vuelves a iniciar sesión).</p><a class="b" href="' + APK + '">Descargar la app nueva</a>';
+    return;
+  }
+  location.replace(destino);
+})();
+</script>
+</body>
+</html>
